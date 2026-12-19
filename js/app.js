@@ -134,12 +134,11 @@
     if (heroLines.length) {
       const tl = gsap.timeline({ delay: 0.35, defaults: { ease: "expo.out" } });
       tl.from(heroLines, { yPercent: 110, opacity: 0, duration: 1.1, stagger: 0.12 })
-        .from(".hero-play, .hero-subtitle, .hero-desc, .hero-actions, .hero-meta-strip", {
+        .from(".hero-greeting, .hero-subtitle, .hero-desc, .hero-actions, .hero-meta-strip", {
           y: 24, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: "transform,opacity",
         }, "-=0.7")
         .from(".hero-circle", { scale: 0.82, opacity: 0, duration: 1.2 }, "-=0.95")
-        .from(".hero-portrait", { y: 60, opacity: 0, scale: 0.94, duration: 1.3 }, "-=1.0")
-        .from(".hero-float-card", { y: 24, opacity: 0, duration: 0.9 }, "-=0.7");
+        .from(".hero-portrait", { y: 60, opacity: 0, scale: 0.94, duration: 1.3 }, "-=1.0");
     }
 
     // Floating shapes continuous motion + depth parallax
