@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu (About Me) — Nguyễn Ngọc Thiên Thư | Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Curtain page transition -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__brand">Thiên Thư · Portfolio</div>
+  </div>
+
+  <!-- Dual-ring custom cursor -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- Vertical scroll progress -->
+  <div class="progress-rail" id="progressRail">
+    <button class="progress-rail__btn" id="toTopBtn" aria-label="Lên đầu trang">TO TOP</button>
+    <div class="progress-rail__track"><div class="progress-rail__bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">T</span>
+        <span>Thiên Thư<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link is-active">Giới thiệu</a>
+        </div>
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link ">
+            Dự án <span class="nav-caret">▾</span>
+          </a>
+          <div class="dropdown" role="menu" aria-label="Danh mục 6 bài tập">
+            <a href="projects.html" class="">
+              <span class="dropdown__num">★</span>
+              <span class="dropdown__meta"><strong>Tổng quan 06 Dự án</strong><small>Danh mục tất cả bài tập INF2501</small></span>
+            </a>
+            <a href="bai-1.html" class="">
+              <span class="dropdown__num">01</span>
+              <span class="dropdown__meta"><strong>Bài 1: Thao tác cơ bản với tệp tin và thư mục</strong><small>Chương 1</small></span>
+            </a>
+            <a href="bai-2.html" class="">
+              <span class="dropdown__num">02</span>
+              <span class="dropdown__meta"><strong>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</strong><small>Chương 2</small></span>
+            </a>
+            <a href="bai-3.html" class="">
+              <span class="dropdown__num">03</span>
+              <span class="dropdown__meta"><strong>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</strong><small>Chương 3</small></span>
+            </a>
+            <a href="bai-4.html" class="">
+              <span class="dropdown__num">04</span>
+              <span class="dropdown__meta"><strong>Bài 4: Công cụ hợp tác trực tuyến cho dự án nhóm</strong><small>Chương 4</small></span>
+            </a>
+            <a href="bai-5.html" class="">
+              <span class="dropdown__num">05</span>
+              <span class="dropdown__meta"><strong>Bài 5: AI tạo sinh hỗ trợ sáng tạo nội dung số</strong><small>Chương 5</small></span>
+            </a>
+            <a href="bai-6.html" class="">
+              <span class="dropdown__num">06</span>
+              <span class="dropdown__meta"><strong>Bài 6: Sử dụng AI có trách nhiệm trong học tập</strong><small>Chương 6</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="conclusion.html" class="nav-link ">Tổng kết</a>
+        </div>
+      </nav>
+
+      <div class="header-badge">INF2501 · <span>K18CTKDH</span></div>
+
+      <button class="burger" id="burger" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div class="mobile-drawer__list">
+      <a href="index.html" class="mobile-drawer__link is-active">Giới thiệu (About Me)</a>
+      <a href="projects.html" class="mobile-drawer__link ">Dự án (Projects)</a>
+      <div class="mobile-drawer__sub">
+          <a href="bai-1.html" class="">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</a>
+          <a href="bai-2.html" class="">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</a>
+          <a href="bai-3.html" class="">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</a>
+          <a href="bai-4.html" class="">Bài 4 — Công cụ hợp tác trực tuyến cho dự án nhóm</a>
+          <a href="bai-5.html" class="">Bài 5 — AI tạo sinh hỗ trợ sáng tạo nội dung số</a>
+          <a href="bai-6.html" class="">Bài 6 — Sử dụng AI có trách nhiệm trong học tập</a>
+      </div>
+      <a href="conclusion.html" class="mobile-drawer__link ">Tổng kết (Conclusion)</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee__track" id="marqueeTrack" data-text="Nguyễn Ngọc Thiên Thư · Graphic Design &amp; Digital Portfolio ·"></div>
+      </div>
+
+      <!-- Floating Pastel SVG Shapes (đặt gọn ở viền ngoài, không đè chữ) -->
+      <div class="floating-shapes" aria-hidden="true">
+        <div class="f-shape" data-depth="0.85" style="left: 2.5%; top: 16%; width: 42px;"><img src="assets/img/svg/icon1.svg" alt="" /></div>
+        <div class="f-shape" data-depth="0.45" style="left: 44%; top: 13%; width: 28px;"><img src="assets/img/svg/icon2.svg" alt="" /></div>
+        <div class="f-shape" data-depth="0.7" style="left: 3%; bottom: 14%; width: 34px;"><img src="assets/img/svg/icon3.svg" alt="" /></div>
+        <div class="f-shape" data-depth="0.9" style="right: 4%; top: 20%; width: 40px;"><img src="assets/img/svg/icon5.svg" alt="" /></div>
+        <div class="f-shape" data-depth="0.6" style="right: 4%; bottom: 12%; width: 58px;"><img src="assets/img/svg/icon6.svg" alt="" /></div>
+        <div class="f-shape" data-depth="0.75" style="left: 48%; bottom: 8%; width: 32px;"><img src="assets/img/svg/icon7.svg" alt="" /></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px;">
+              <span class="hero-greeting" style="margin-bottom: 0;">Xin chào, tôi là</span>
+              <button class="hero-play" style="margin-bottom: 0;" data-video="assets/student/media_06.mp4" data-caption="Khoảnh khắc sáng tạo nghệ thuật &amp; thủ công của Nguyễn Ngọc Thiên Thư">
+                <span class="hero-play__circle" style="width: 40px; height: 40px; font-size: 13px;" aria-hidden="true">▶</span>
+                <span class="hero-play__label">Xem video góc sáng tạo</span>
+              </button>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="line"><span>NGUYỄN NGỌC</span></span>
+              <span class="line"><span class="accent">THIÊN THƯ.</span></span>
+            </h1>
+
+            <p class="hero-subtitle">Portfolio Cá Nhân · Thiết Kế Đồ Họa K18</p>
+
+            <p class="hero-desc">
+              Sinh viên ngành <strong>Thiết kế đồ họa</strong> tại Trường Đại học Sư phạm Nghệ thuật Trung ương — nơi tôi kết hợp thẩm mỹ truyền thống (thư pháp, hội họa, thủ công mỹ nghệ) cùng công nghệ số và trí tuệ nhân tạo có trách nhiệm.
+            </p>
+
+            <div class="hero-actions">
+              <a href="projects.html" class="btn btn--primary">
+                <span>Khám phá 06 Dự án</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#about-me" class="btn">
+                <span>Tìm hiểu về tôi</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <span><strong>MSSV:</strong> 36540301414</span>
+              <span><strong>Lớp:</strong> K18CTKDH</span>
+              <span><strong>GVHD:</strong> Vũ Việt Hoàng</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-circle"></div>
+            <img src="assets/img/about/flower.png" alt="" class="hero-floral" aria-hidden="true" />
+            <img src="assets/img/about/dots.png" alt="" class="hero-dots" aria-hidden="true" />
+            <img src="assets/student/me.png" alt="Chân dung Nguyễn Ngọc Thiên Thư" class="hero-portrait" />
+            <div class="hero-float-card">
+              <div class="hero-float-card__num">06</div>
+              <div class="hero-float-card__text">Bài tập hoàn chỉnh<br />Học phần INF2501</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="section" id="about-me">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-stat-box" data-reveal>
+            <div>
+              <span class="about-big-num">09</span><span class="about-big-plus">+</span>
+            </div>
+            <p class="about-stat-caption">Trang Portfolio chuẩn học thuật &amp; sáng tạo</p>
+            <div class="info-pills">
+              <div class="info-pill"><small>Họ và tên</small><strong>Nguyễn Ngọc Thiên Thư</strong></div>
+              <div class="info-pill"><small>Mã sinh viên</small><strong>36540301414</strong></div>
+              <div class="info-pill"><small>Lớp · Ngành</small><strong>K18CTKDH · Thiết kế Đồ họa</strong></div>
+              <div class="info-pill"><small>Giảng viên hướng dẫn</small><strong>Vũ Việt Hoàng</strong></div>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <p class="eyebrow">Giới thiệu bản thân · About Me</p>
+            <h2 class="section-title">Tâm hồn <em>Nghệ thuật</em> trong kỷ nguyên Công nghệ số</h2>
+            <p style="margin-top: 18px;">
+              Tôi là <strong>Nguyễn Ngọc Thiên Thư</strong>, sinh viên lớp <strong>K18CTKDH</strong>, Khoa Thiết kế Đồ họa — Trường Đại học Sư phạm Nghệ thuật Trung ương. Niềm đam mê của tôi bắt nguồn từ vẻ đẹp mộc mạc của nghệ thuật truyền thống và khát khao thổi làn gió hiện đại vào từng sản phẩm thiết kế.
+            </p>
+
+            <h3 style="font-size: 16px; color: var(--navy); margin-top: 22px;">Sở thích &amp; Đam mê cá nhân</h3>
+            <div class="hobbies-wrap">
+              <span class="hobby-tag">✍️ Viết thư pháp</span>
+              <span class="hobby-tag">🎨 Vẽ tranh</span>
+              <span class="hobby-tag">🎵 Ca hát</span>
+              <span class="hobby-tag">🪈 Chơi nhạc cụ (Sáo, Đàn)</span>
+              <span class="hobby-tag">💃 Múa nghệ thuật</span>
+              <span class="hobby-tag">🧶 Làm đồ thủ công</span>
+              <span class="hobby-tag">🚒 Thiện nguyện &amp; PCCC – CNCH</span>
+            </div>
+
+            <div class="skills-list">
+              <div>
+                <div class="skill-row__head"><span>Thiết kế Đồ họa (Photoshop, Bố cục &amp; Màu sắc)</span><span>90%</span></div>
+                <div class="skill-bar"><div class="skill-bar__fill" style="--val: 90%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-row__head"><span>Ứng dụng AI Tạo sinh &amp; Prompt Engineering</span><span>88%</span></div>
+                <div class="skill-bar"><div class="skill-bar__fill" style="--val: 88%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-row__head"><span>Thư pháp, Mỹ thuật &amp; Thủ công Truyền thống</span><span>94%</span></div>
+                <div class="skill-bar"><div class="skill-bar__fill" style="--val: 94%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING GOALS & PERSONAL ORIENTATION -->
+    <section class="section section--panel">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Định hướng &amp; Sứ mệnh</p>
+            <h2 class="section-title">Mục tiêu Học tập &amp; <em>Phát triển Cá nhân</em></h2>
+          </div>
+          <p>
+            Ba trụ cột định hình con đường học tập và cống hiến của tôi — cân bằng giữa chuyên môn thiết kế hiện đại, gìn giữ giá trị văn hóa thủ công và trách nhiệm cộng đồng.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="service-card" data-reveal>
+            <div class="service-card__icon"><img src="assets/img/svg/design.svg" alt="" /></div>
+            <p class="service-card__sub">Định hướng nghề nghiệp</p>
+            <h3>Designer Thiết kế Đồ họa Chuyên nghiệp</h3>
+            <p>
+              Làm chủ tư duy thị giác, màu sắc, typography và quy trình thiết kế hiện đại; ứng dụng thành thạo công cụ số và AI tạo sinh như một người cộng sự đắc lực để nâng cao chất lượng sáng tạo.
+            </p>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-card__icon"><img src="assets/img/svg/layer.svg" alt="" /></div>
+            <p class="service-card__sub">Giá trị văn hóa</p>
+            <h3>Mở rộng &amp; Duy trì Làng nghề Thủ công</h3>
+            <p>
+              Kết hợp kỹ năng thiết kế bao bì, nhận diện thương hiệu và truyền thông số để đưa các sản phẩm thủ công truyền thống, giấy dó, thư pháp và làng nghề Việt tiếp cận gần hơn với thế hệ trẻ.
+            </p>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-card__icon"><img src="assets/img/svg/apps.svg" alt="" /></div>
+            <p class="service-card__sub">Trách nhiệm cộng đồng</p>
+            <h3>Thiện nguyện, PCCC &amp; Cứu nạn Cứu hộ</h3>
+            <p>
+              Tích cực tham gia các hoạt động thiện nguyện xã hội, tuyên truyền kỹ năng phòng cháy chữa cháy (PCCC) và cứu nạn cứu hộ; dùng thiết kế truyền thông để lan tỏa nhận thức an toàn cộng đồng.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO PURPOSE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Mục tiêu của Portfolio</p>
+            <h2 class="section-title">Vì sao Portfolio này <em>ra đời?</em></h2>
+          </div>
+          <p>
+            Không chỉ là bài thi kết thúc học phần <strong>INF2501</strong>, website này là không gian số hóa toàn diện năng lực học tập và dấu ấn nghệ thuật cá nhân của tôi.
+          </p>
+        </div>
+
+        <div class="cards-4">
+          <div class="service-card" data-reveal>
+            <p class="service-card__sub">01 · Hệ thống hóa</p>
+            <h3>Thể hiện 6 nhóm kỹ năng số</h3>
+            <p>Trình bày đầy đủ kiến thức từ quản lý tệp, tìm kiếm học thuật, viết prompt, hợp tác trực tuyến, sáng tạo AI đến liêm chính học thuật.</p>
+          </div>
+          <div class="service-card" data-reveal>
+            <p class="service-card__sub">02 · Lưu trữ &amp; Chia sẻ</p>
+            <h3>Hồ sơ năng lực trực tuyến</h3>
+            <p>Tổ chức bài bản các tệp PDF, biên bản, hình ảnh, video và sản phẩm học tập trên nền tảng công khai, dễ truy cập trên cả máy tính và điện thoại.</p>
+          </div>
+          <div class="service-card" data-reveal>
+            <p class="service-card__sub">03 · Minh bạch AI</p>
+            <h3>Thực hành AI có trách nhiệm</h3>
+            <p>Ghi nhận minh bạch công cụ AI hỗ trợ trong từng bài tập, tuân thủ bản quyền và khẳng định vai trò trung tâm của tư duy con người.</p>
+          </div>
+          <div class="service-card" data-reveal>
+            <p class="service-card__sub">04 · Phát triển lâu dài</p>
+            <h3>Hành trang nghề Designer</h3>
+            <p>Làm nền tảng hồ sơ cá nhân phục vụ xin thực tập, hợp tác dự án thiết kế đồ họa và dự án bảo tồn làng nghề thủ công trong tương lai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT REAL ARTWORK & HOBBIES GALLERY -->
+    <section class="section section--panel">
+      <div class="container">
+        <div class="section-head--center" data-reveal>
+          <p class="eyebrow">Dấu ấn cá nhân</p>
+          <h2 class="section-title">Góc Sáng tạo <em>Thư pháp, Thủ công &amp; Đồ họa</em></h2>
+          <p style="margin-top: 12px;">Một số tác phẩm và khoảnh khắc thực tế trong hành trình học tập Thiết kế đồ họa và theo đuổi nghệ thuật truyền thống của tôi (nhấn vào ảnh để xem rõ hơn).</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item" data-reveal data-lightbox="assets/portfolio_work/design_2.png" data-caption="Thiết kế trang Portfolio Giới thiệu bản thân — Đồ án Thiết kế Đồ họa">
+            <img src="assets/portfolio_work/design_2.png" alt="Portfolio Thiết kế Đồ họa" loading="lazy" />
+            <figcaption class="gallery-item__cap">Portfolio Đồ họa — Giới thiệu bản thân</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/portfolio_work/design_3.png" data-caption="Thiết kế trang Kĩ năng, Định hướng &amp; Sản phẩm — Đồ án Thiết kế Đồ họa">
+            <img src="assets/portfolio_work/design_3.png" alt="Portfolio Kĩ năng &amp; Định hướng" loading="lazy" />
+            <figcaption class="gallery-item__cap">Portfolio Đồ họa — Kĩ năng &amp; Sản phẩm</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/portfolio_work/design_4.png" data-caption="Đồ án môn Thiết kế Kiểu chữ: Phân tích nghệ thuật chữ trên bìa Tạp chí Văn Hóa Nghệ Thuật">
+            <img src="assets/portfolio_work/design_4.png" alt="Phân tích nghệ thuật chữ bìa tạp chí" loading="lazy" />
+            <figcaption class="gallery-item__cap">Nghệ thuật chữ — Bìa Tạp chí Văn Hóa</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/portfolio_work/design_6.png" data-caption="Đồ án môn Nghệ thuật chữ: Phân tích kiểu chữ &amp; cá tính tạp chí">
+            <img src="assets/portfolio_work/design_6.png" alt="Kiểu chữ và cá tính tạp chí" loading="lazy" />
+            <figcaption class="gallery-item__cap">Kiểu chữ &amp; Cá tính Tạp chí</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/student/media_15.jpg" data-caption="Nguyễn Ngọc Thiên Thư bên các tác phẩm thư pháp nghệ thuật">
+            <img src="assets/student/media_15.jpg" alt="Tác giả bên tác phẩm thư pháp" loading="lazy" />
+            <figcaption class="gallery-item__cap">Tác giả bên tác phẩm thư pháp</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/student/media_14.jpg" data-caption="Tác phẩm cuộn thư pháp nghệ thuật Hiền Tài">
+            <img src="assets/student/media_14.jpg" alt="Cuộn thư pháp Hiền Tài" loading="lazy" />
+            <figcaption class="gallery-item__cap">Cuộn thư pháp "Hiền Tài"</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/student/media_01.jpg" data-caption="Đèn lồng giấy dó viết thư pháp thủ công">
+            <img src="assets/student/media_01.jpg" alt="Đèn lồng thư pháp thủ công" loading="lazy" />
+            <figcaption class="gallery-item__cap">Đèn lồng thư pháp thủ công</figcaption>
+          </figure>
+          <figure class="gallery-item" data-reveal data-lightbox="assets/student/media_10.jpg" data-caption="Bài tập chuyên ngành Thiết kế Đồ họa: Nghiên cứu hòa sắc &amp; vòng tròn màu (9/10đ)">
+            <img src="assets/student/media_10.jpg" alt="Bài tập màu sắc Thiết kế Đồ họa" loading="lazy" />
+            <figcaption class="gallery-item__cap">Bài tập Màu sắc Đồ họa (9/10đ)</figcaption>
+          </figure>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="projects.html" class="btn btn--primary">
+            <span>Xem toàn bộ 06 Bài tập Học phần INF2501</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Tonni Terracotta + Yêu cầu bắt buộc Đề thi Mục IV.2) -->
+  <footer class="site-footer">
+    <img src="assets/img/svg/vector.svg" alt="" class="footer-art-left" aria-hidden="true" />
+    <img src="assets/img/svg/vector2.svg" alt="" class="footer-art-right" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-soft);">Portfolio Cá Nhân · NUAE</p>
+          <h2 class="footer-title">Kết nối Nghệ thuật Truyền thống &amp; Tư duy Công nghệ Số</h2>
+          <p style="font-size: 14px; max-width: 440px;">
+            Sản phẩm Bài tập lớn (Tiểu luận sản phẩm) thuộc học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> — Trường Đại học Sư phạm Nghệ thuật Trung ương.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang Giới thiệu (About Me)</a></li>
+            <li><a href="projects.html">Trang Dự án (Projects)</a></li>
+            <li><a href="conclusion.html">Trang Tổng kết (Conclusion)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>06 Bài tập thành phần</h4>
+          <ul class="footer-links">
+            <li><a href="bai-1.html">Bài 1: Tệp tin &amp; Thư mục</a></li>
+            <li><a href="bai-2.html">Bài 2: Thông tin học thuật</a></li>
+            <li><a href="bai-3.html">Bài 3: Viết Prompt hiệu quả</a></li>
+            <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html">Bài 5: AI tạo sinh nội dung</a></li>
+            <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-student-req">
+          Sinh viên: Nguyễn Ngọc Thiên Thư · MSSV: 36540301414 · Lớp: K18CTKDH · Học phần: Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)
+        </div>
+        <div>GVHD: Vũ Việt Hoàng · Trường ĐH Sư phạm Nghệ thuật Trung ương</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Video Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Xem tài nguyên phóng to">
+    <button class="modal__close" id="modalClose" aria-label="Đóng">×</button>
+    <div class="modal__content">
+      <div id="modalBody"></div>
+      <p class="modal__caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

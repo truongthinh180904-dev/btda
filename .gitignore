@@ -1,0 +1,5 @@
+# Không đẩy file báo cáo Word lên repo web tĩnh
+36540301414_NguyenNgocThienThu_BaoCao.docx
+*.tmp
+.DS_Store
+Thumbs.db

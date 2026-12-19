@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 6: AI có trách nhiệm — Nguyễn Ngọc Thiên Thư | Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Curtain page transition -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__brand">Thiên Thư · Portfolio</div>
+  </div>
+
+  <!-- Dual-ring custom cursor -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- Vertical scroll progress -->
+  <div class="progress-rail" id="progressRail">
+    <button class="progress-rail__btn" id="toTopBtn" aria-label="Lên đầu trang">TO TOP</button>
+    <div class="progress-rail__track"><div class="progress-rail__bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">T</span>
+        <span>Thiên Thư<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link ">Giới thiệu</a>
+        </div>
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link is-active">
+            Dự án <span class="nav-caret">▾</span>
+          </a>
+          <div class="dropdown" role="menu" aria-label="Danh mục 6 bài tập">
+            <a href="projects.html" class="">
+              <span class="dropdown__num">★</span>
+              <span class="dropdown__meta"><strong>Tổng quan 06 Dự án</strong><small>Danh mục tất cả bài tập INF2501</small></span>
+            </a>
+            <a href="bai-1.html" class="">
+              <span class="dropdown__num">01</span>
+              <span class="dropdown__meta"><strong>Bài 1: Thao tác cơ bản với tệp tin và thư mục</strong><small>Chương 1</small></span>
+            </a>
+            <a href="bai-2.html" class="">
+              <span class="dropdown__num">02</span>
+              <span class="dropdown__meta"><strong>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</strong><small>Chương 2</small></span>
+            </a>
+            <a href="bai-3.html" class="">
+              <span class="dropdown__num">03</span>
+              <span class="dropdown__meta"><strong>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</strong><small>Chương 3</small></span>
+            </a>
+            <a href="bai-4.html" class="">
+              <span class="dropdown__num">04</span>
+              <span class="dropdown__meta"><strong>Bài 4: Công cụ hợp tác trực tuyến cho dự án nhóm</strong><small>Chương 4</small></span>
+            </a>
+            <a href="bai-5.html" class="">
+              <span class="dropdown__num">05</span>
+              <span class="dropdown__meta"><strong>Bài 5: AI tạo sinh hỗ trợ sáng tạo nội dung số</strong><small>Chương 5</small></span>
+            </a>
+            <a href="bai-6.html" class="is-active">
+              <span class="dropdown__num">06</span>
+              <span class="dropdown__meta"><strong>Bài 6: Sử dụng AI có trách nhiệm trong học tập</strong><small>Chương 6</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="conclusion.html" class="nav-link ">Tổng kết</a>
+        </div>
+      </nav>
+
+      <div class="header-badge">INF2501 · <span>K18CTKDH</span></div>
+
+      <button class="burger" id="burger" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div class="mobile-drawer__list">
+      <a href="index.html" class="mobile-drawer__link ">Giới thiệu (About Me)</a>
+      <a href="projects.html" class="mobile-drawer__link is-active">Dự án (Projects)</a>
+      <div class="mobile-drawer__sub">
+          <a href="bai-1.html" class="">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</a>
+          <a href="bai-2.html" class="">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</a>
+          <a href="bai-3.html" class="">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</a>
+          <a href="bai-4.html" class="">Bài 4 — Công cụ hợp tác trực tuyến cho dự án nhóm</a>
+          <a href="bai-5.html" class="">Bài 5 — AI tạo sinh hỗ trợ sáng tạo nội dung số</a>
+          <a href="bai-6.html" class="is-active">Bài 6 — Sử dụng AI có trách nhiệm trong học tập</a>
+      </div>
+      <a href="conclusion.html" class="mobile-drawer__link ">Tổng kết (Conclusion)</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Giới thiệu</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <strong>Bài tập 6</strong></nav>
+        <p class="eyebrow">Chương 6: An toàn và liêm chính học thuật trong môi trường số</p>
+        <h1 class="page-hero__title">Bài tập 6: Sử dụng <em>AI có trách nhiệm</em> trong học tập và nghiên cứu</h1>
+        <p class="page-hero__lead">Phân tích chính sách AI tại Trường Đại học Y Hà Nội đối chiếu Thông tư 49/2026/TT-BGDĐT &amp; UNESCO, nhận diện khung "vùng xám" đạo đức, xây dựng Bộ 06 Nguyên tắc Cá nhân và Infographic học thuật.</p>
+        <div class="meta-chips">
+          <span class="meta-chip meta-chip--accent">Điểm tối đa: 0,5đ</span>
+          <span class="meta-chip">06 Nguyên tắc Cá nhân + Infographic</span>
+          <span class="meta-chip">Đính kèm: bai-tap-6.docx (BT6.docx)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- a) Mục tiêu -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">a</span>
+            <h2>Mục tiêu bài tập</h2>
+          </div>
+          <ul class="styled-list">
+            <li>Nghiên cứu và phân tích phản biện chính sách sử dụng AI của một trường đại học tại Hà Nội (<strong>Trường Đại học Y Hà Nội</strong>) trong tương quan với <strong>Thông tư 49/2026/TT-BGDĐT</strong>, <strong>Công văn 9164/BGDĐT-GDĐH</strong> và hướng dẫn của <strong>UNESCO (Miao &amp; Holmes, 2023)</strong>.</li>
+            <li>Phân định ranh giới giữa <em>Hỗ trợ hợp lý – Vùng xám – Gian lận học thuật</em> (áp dụng "phép thử ba câu"), hiểu rõ vấn đề ảo giác AI, bản quyền và bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP &amp; Luật Bảo vệ dữ liệu cá nhân 2025).</li>
+            <li>Xây dựng <strong>Bộ 06 Nguyên tắc Cá nhân</strong> cụ thể, khả thi kèm <strong>Infographic "Sử dụng AI có trách nhiệm trong học thuật"</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- b) Quá trình thực hiện -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">b</span>
+            <h2>Tóm tắt quá trình thực hiện &amp; Khai báo minh bạch AI</h2>
+          </div>
+          <p>Quá trình tổng hợp Chương 6 giáo trình và chính sách AI được thực hiện qua 03 bước với sự hỗ trợ minh bạch của <strong>Claude (Anthropic, ngày 18/12/2026)</strong>:</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Bước</th><th>Prompt đã dùng (tóm tắt)</th><th>Đầu ra của AI</th><th>Sinh viên đánh giá, chỉnh sửa &amp; kiểm chứng</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Nghiên cứu chính sách</strong></td>
+                  <td>Tìm quy định sử dụng AI của các trường ĐH Việt Nam, chọn 1 trường ở Hà Nội và đối chiếu quy định mới của Bộ GD&amp;ĐT.</td>
+                  <td>Quy định ĐH Y Hà Nội (ngưỡng 30%), Thông tư 49/2026/TT-BGDĐT, Công văn 9164/BGDĐT-GDĐH.</td>
+                  <td>Loại bỏ nguồn cũ ở mức dự thảo; đọc trực tiếp văn bản gốc ĐH Y Hà Nội và ghi chú rõ bản đăng web chưa ghi số/ngày ban hành; đối chiếu Thông tư 49 qua hai bài báo chính thống.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Soạn bản nháp</strong></td>
+                  <td>Dựa vào Chương 6 &amp; yêu cầu bài tập, soạn báo cáo 5 phần: chính sách, quá trình, đạo đức, 5–7 nguyên tắc, infographic.</td>
+                  <td>Bản nháp báo cáo 5 phần.</td>
+                  <td>Đối chiếu từng khái niệm (đạo văn, bịa đặt, gian lận hợp đồng, ảo giác AI) với mục 6.3–6.4 giáo trình; loại bỏ nhận định thiếu nguồn; rút gọn đúng dung lượng.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Thiết kế Infographic</strong></td>
+                  <td>Thiết kế infographic "Sử dụng AI có trách nhiệm trong học thuật" rõ ràng, mạch lạc.</td>
+                  <td>Bố cục infographic quy trình 4 bước, 6 nguyên tắc và 3 vùng ranh giới.</td>
+                  <td>Kiểm tra chính tả tiếng Việt, sự nhất quán với bộ nguyên tắc và tự hoàn thiện phần trình bày trực quan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ai-notice">
+            <strong>Khai báo minh bạch (chuẩn Harvard):</strong> <code>(Anthropic, 2026)</code> — Claude được dùng để gợi ý tìm nguồn, soạn khung nháp và bố cục infographic (không dùng làm nguồn trích dẫn khoa học). Toàn bộ quyết định chọn trường, đánh giá phản biện, "phép thử ba câu" và Bộ 06 Nguyên tắc cá nhân do Nguyễn Ngọc Thiên Thư trực tiếp thực hiện và chịu trách nhiệm cuối cùng.
+          </div>
+        </article>
+
+        <!-- c) Sản phẩm cuối cùng -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">c</span>
+            <h2>Sản phẩm cuối cùng — Bộ 06 Nguyên tắc &amp; Infographic</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Nguyên tắc cá nhân</th><th>Cam kết hành động cụ thể</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>01</strong></td><td><strong>Tư duy trước, AI sau</strong></td><td>Tự phác ý tưởng, dàn ý và lập luận chính trước khi hỏi AI. Dùng AI để động não, phản biện, tóm tắt, kiểm tra ngữ pháp; không để AI viết toàn bộ bài hay tạo lập luận cốt lõi.</td></tr>
+                <tr><td><strong>02</strong></td><td><strong>Minh bạch</strong></td><td>Ghi lại công cụ, phiên bản, ngày dùng, mục đích và prompt; khai báo trong bài theo chuẩn Harvard và nêu tỷ lệ nội dung có AI hỗ trợ khi được yêu cầu.</td></tr>
+                <tr><td><strong>03</strong></td><td><strong>Kiểm chứng</strong></td><td>Đối chiếu số liệu và trích dẫn với nguồn gốc (DOI, trang chính thức); không dùng sản phẩm của AI làm nguồn tham khảo; chủ động nhận diện thiên kiến và ảo giác AI.</td></tr>
+                <tr><td><strong>04</strong></td><td><strong>Chịu trách nhiệm và tuân thủ</strong></td><td>Chỉ nộp nội dung mình hiểu và giải thích được. Đọc kỹ quy định của từng học phần và nhà trường (ví dụ ngưỡng tối đa 30% tại ĐH Y Hà Nội); không chắc chắn thì hỏi giảng viên trước khi dùng.</td></tr>
+                <tr><td><strong>05</strong></td><td><strong>Bảo vệ dữ liệu và bản quyền</strong></td><td>Không nhập thông tin cá nhân, tài liệu chưa công bố hoặc tài liệu có bản quyền vào chatbot công khai; diễn giải bằng lời của mình và ghi nguồn đầy đủ.</td></tr>
+                <tr><td><strong>06</strong></td><td><strong>Giữ và rèn kỹ năng</strong></td><td>Thường xuyên tự làm bài không có AI; sau khi dùng AI, tự giải thích lại nội dung bằng lời của mình để bảo đảm đã thật sự học được.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Infographic tương tác tái hiện từ BT6.docx -->
+          <div class="infographic">
+            <div class="infographic__head">
+              <h3>INFOGRAPHIC: SỬ DỤNG AI CÓ TRÁCH NHIỆM TRONG HỌC THUẬT</h3>
+              <p>AI hỗ trợ tư duy của bạn — không thay thế tư duy của bạn · Chương 6 INF2501</p>
+            </div>
+
+            <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 12px; text-align: center;">Quy trình 4 bước thực hành</h4>
+            <div class="flow-4">
+              <div class="flow-step"><span class="flow-step__num">1</span><strong>Tự nghĩ trước</strong><small>Phác thảo ý tưởng &amp; dàn ý</small></div>
+              <div class="flow-step"><span class="flow-step__num">2</span><strong>Hỏi AI có mục đích</strong><small>Động não, phản biện rõ ràng</small></div>
+              <div class="flow-step"><span class="flow-step__num">3</span><strong>Kiểm chứng &amp; sửa</strong><small>Đối chiếu nguồn gốc, tự viết lại</small></div>
+              <div class="flow-step"><span class="flow-step__num">4</span><strong>Khai báo &amp; trích dẫn</strong><small>Minh bạch công cụ, chuẩn Harvard</small></div>
+            </div>
+
+            <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 18px 0 8px; text-align: center;">Ranh giới: Hỗ trợ hợp lý hay Gian lận? (Khung "Vùng xám" — Diệp, 2026)</h4>
+            <div class="boundary-3">
+              <div class="boundary-card boundary-card--ok">
+                <h4>✓ Hỗ trợ hợp lý</h4>
+                <p>Động não ý tưởng · kiểm tra ngữ pháp · tóm tắt tài liệu phức tạp rồi đối chiếu bản gốc.</p>
+              </div>
+              <div class="boundary-card boundary-card--gray">
+                <h4>⚠ Vùng xám</h4>
+                <p>Nhờ AI viết lại đoạn mình chưa hiểu hoặc gợi ý lập luận · cần hỏi giảng viên và khai báo rõ ràng.</p>
+              </div>
+              <div class="boundary-card boundary-card--no">
+                <h4>✕ Gian lận học thuật</h4>
+                <p>Nộp bài do AI viết · bịa đặt trích dẫn (fabrication) · giấu việc dùng AI hoặc đạo văn.</p>
+              </div>
+            </div>
+            <p style="font-size: 12.8px; color: var(--muted); text-align: center; margin-top: 14px;">
+              <strong>Phép thử ba câu:</strong> (1) Mình có hiểu và giải thích được không? · (2) Đã khai báo minh bạch chưa? · (3) Quy định trường &amp; giảng viên (VD: ngưỡng 30% của ĐH Y Hà Nội) có cho phép không?
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;">
+            <a href="assets/docs/bai-tap-6.docx" download class="btn btn--primary">Tải Báo cáo Bài tập 6 hoàn chỉnh — BT6.docx</a>
+          </div>
+        </article>
+
+        <div class="pager-bar">
+          <a href="bai-5.html" class="btn btn--ghost">← Bài trước: Bài tập 5</a>
+          <a href="projects.html" class="btn btn--ghost">Danh mục Dự án</a>
+          <a href="conclusion.html" class="btn btn--primary">Tới trang Tổng kết →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Tonni Terracotta + Yêu cầu bắt buộc Đề thi Mục IV.2) -->
+  <footer class="site-footer">
+    <img src="assets/img/svg/vector.svg" alt="" class="footer-art-left" aria-hidden="true" />
+    <img src="assets/img/svg/vector2.svg" alt="" class="footer-art-right" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-soft);">Portfolio Cá Nhân · NUAE</p>
+          <h2 class="footer-title">Kết nối Nghệ thuật Truyền thống &amp; Tư duy Công nghệ Số</h2>
+          <p style="font-size: 14px; max-width: 440px;">
+            Sản phẩm Bài tập lớn (Tiểu luận sản phẩm) thuộc học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> — Trường Đại học Sư phạm Nghệ thuật Trung ương.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang Giới thiệu (About Me)</a></li>
+            <li><a href="projects.html">Trang Dự án (Projects)</a></li>
+            <li><a href="conclusion.html">Trang Tổng kết (Conclusion)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>06 Bài tập thành phần</h4>
+          <ul class="footer-links">
+            <li><a href="bai-1.html">Bài 1: Tệp tin &amp; Thư mục</a></li>
+            <li><a href="bai-2.html">Bài 2: Thông tin học thuật</a></li>
+            <li><a href="bai-3.html">Bài 3: Viết Prompt hiệu quả</a></li>
+            <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html">Bài 5: AI tạo sinh nội dung</a></li>
+            <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-student-req">
+          Sinh viên: Nguyễn Ngọc Thiên Thư · MSSV: 36540301414 · Lớp: K18CTKDH · Học phần: Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)
+        </div>
+        <div>GVHD: Vũ Việt Hoàng · Trường ĐH Sư phạm Nghệ thuật Trung ương</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Video Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Xem tài nguyên phóng to">
+    <button class="modal__close" id="modalClose" aria-label="Đóng">×</button>
+    <div class="modal__content">
+      <div id="modalBody"></div>
+      <p class="modal__caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

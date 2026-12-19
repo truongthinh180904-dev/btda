@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 4: Hợp tác trực tuyến — Nguyễn Ngọc Thiên Thư | Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Curtain page transition -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__brand">Thiên Thư · Portfolio</div>
+  </div>
+
+  <!-- Dual-ring custom cursor -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- Vertical scroll progress -->
+  <div class="progress-rail" id="progressRail">
+    <button class="progress-rail__btn" id="toTopBtn" aria-label="Lên đầu trang">TO TOP</button>
+    <div class="progress-rail__track"><div class="progress-rail__bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">T</span>
+        <span>Thiên Thư<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link ">Giới thiệu</a>
+        </div>
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link is-active">
+            Dự án <span class="nav-caret">▾</span>
+          </a>
+          <div class="dropdown" role="menu" aria-label="Danh mục 6 bài tập">
+            <a href="projects.html" class="">
+              <span class="dropdown__num">★</span>
+              <span class="dropdown__meta"><strong>Tổng quan 06 Dự án</strong><small>Danh mục tất cả bài tập INF2501</small></span>
+            </a>
+            <a href="bai-1.html" class="">
+              <span class="dropdown__num">01</span>
+              <span class="dropdown__meta"><strong>Bài 1: Thao tác cơ bản với tệp tin và thư mục</strong><small>Chương 1</small></span>
+            </a>
+            <a href="bai-2.html" class="">
+              <span class="dropdown__num">02</span>
+              <span class="dropdown__meta"><strong>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</strong><small>Chương 2</small></span>
+            </a>
+            <a href="bai-3.html" class="">
+              <span class="dropdown__num">03</span>
+              <span class="dropdown__meta"><strong>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</strong><small>Chương 3</small></span>
+            </a>
+            <a href="bai-4.html" class="is-active">
+              <span class="dropdown__num">04</span>
+              <span class="dropdown__meta"><strong>Bài 4: Công cụ hợp tác trực tuyến cho dự án nhóm</strong><small>Chương 4</small></span>
+            </a>
+            <a href="bai-5.html" class="">
+              <span class="dropdown__num">05</span>
+              <span class="dropdown__meta"><strong>Bài 5: AI tạo sinh hỗ trợ sáng tạo nội dung số</strong><small>Chương 5</small></span>
+            </a>
+            <a href="bai-6.html" class="">
+              <span class="dropdown__num">06</span>
+              <span class="dropdown__meta"><strong>Bài 6: Sử dụng AI có trách nhiệm trong học tập</strong><small>Chương 6</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="conclusion.html" class="nav-link ">Tổng kết</a>
+        </div>
+      </nav>
+
+      <div class="header-badge">INF2501 · <span>K18CTKDH</span></div>
+
+      <button class="burger" id="burger" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div class="mobile-drawer__list">
+      <a href="index.html" class="mobile-drawer__link ">Giới thiệu (About Me)</a>
+      <a href="projects.html" class="mobile-drawer__link is-active">Dự án (Projects)</a>
+      <div class="mobile-drawer__sub">
+          <a href="bai-1.html" class="">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</a>
+          <a href="bai-2.html" class="">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</a>
+          <a href="bai-3.html" class="">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</a>
+          <a href="bai-4.html" class="is-active">Bài 4 — Công cụ hợp tác trực tuyến cho dự án nhóm</a>
+          <a href="bai-5.html" class="">Bài 5 — AI tạo sinh hỗ trợ sáng tạo nội dung số</a>
+          <a href="bai-6.html" class="">Bài 6 — Sử dụng AI có trách nhiệm trong học tập</a>
+      </div>
+      <a href="conclusion.html" class="mobile-drawer__link ">Tổng kết (Conclusion)</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Giới thiệu</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <strong>Bài tập 4</strong></nav>
+        <p class="eyebrow">Chương 4: Giao tiếp và hợp tác trong môi trường số</p>
+        <h1 class="page-hero__title">Bài tập 4: Sử dụng <em>công cụ hợp tác trực tuyến</em> cho dự án nhóm</h1>
+        <p class="page-hero__lead">Tổ chức, phân công và phối hợp trực tuyến cho dự án thuyết trình &amp; sản xuất video Nhóm 10 (5 thành viên) với đề tài: <strong>"Ứng dụng AI trong quy trình làm việc của Designer: Đối tác hay Đối thủ?"</strong>.</p>
+        <div class="meta-chips">
+          <span class="meta-chip meta-chip--accent">Điểm tối đa: 0,5đ</span>
+          <span class="meta-chip">Vai trò: Điều phối &amp; Rà soát cuối</span>
+          <span class="meta-chip">Google Meet · Zalo · Google Docs · Canva</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">a</span>
+            <h2>Mục tiêu bài tập</h2>
+          </div>
+          <ul class="styled-list">
+            <li>Vận dụng hiệu quả hệ sinh thái công cụ giao tiếp và hợp tác trực tuyến (<strong>Google Meet, Zalo, Google Docs, Canva</strong>) để lập kế hoạch, họp nhóm, phân công nhiệm vụ và theo dõi tiến độ từ xa.</li>
+            <li>Rèn luyện kỹ năng điều phối nhóm, lập biên bản họp trực tuyến khoa học, giải quyết xung đột tiến độ và hoàn thiện báo cáo chung đúng thời hạn.</li>
+          </ul>
+        </article>
+
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">b</span>
+            <h2>Tóm tắt quá trình thực hiện</h2>
+          </div>
+          <p><strong>Quy trình phối hợp 8 bước của Nhóm 10 (Lớp INF2501_11):</strong></p>
+          <ul class="styled-list">
+            <li><strong>Bước 1–2 (Khởi động &amp; Phân công):</strong> Tạo nhóm trao đổi trên Zalo, tổ chức họp trực tuyến trên <strong>Google Meet</strong> (tham dự 5/5 thành viên, ngày 21/11/2026) để thống nhất đề cương 6 phần và phân công mốc hạn 17/11 – 19/11.</li>
+            <li><strong>Bước 3–5 (Đồng soạn thảo &amp; Thiết kế):</strong> Các thành viên cùng biên soạn kịch bản trên <strong>Google Docs / Microsoft Word</strong>, đồng thiết kế slide thuyết trình trên <strong>Canva</strong> và ghi hình phần trình bày cá nhân.</li>
+            <li><strong>Bước 6–8 (Rà soát &amp; Hoàn thiện):</strong> Tôi (Nguyễn Ngọc Thiên Thư) đảm nhận vai trò điều phối, rà soát tính thống nhất nội dung, tổng hợp minh chứng hình ảnh và hoàn thiện báo cáo trước khi nộp qua email.</li>
+          </ul>
+          <p style="margin-top: 12px;"><strong>Khó khăn gặp phải &amp; Cách giải quyết:</strong> Một số thành viên ban đầu tham gia họp trực tuyến chưa đúng giờ và khác biệt phong cách trình bày giữa các phần. Nhóm đã khắc phục bằng cách chốt lịch nhắc trước 30 phút trên Zalo, dùng chung 1 mẫu template Canva và lập biên bản họp ghi rõ đầu việc – hạn chót cho từng cá nhân.</p>
+          <div class="ai-notice">
+            <strong>Minh bạch sử dụng AI:</strong> Sử dụng ChatGPT và Google Gemini để gợi ý khung đề cương thảo luận ban đầu; toàn bộ quá trình họp Google Meet, phân công, trao đổi Zalo, ghi biên bản và rà soát báo cáo do 5 thành viên trực tiếp thực hiện.
+          </div>
+        </article>
+
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">c</span>
+            <h2>Sản phẩm cuối cùng — Bảng phân công &amp; Minh chứng hợp tác</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>STT</th><th>Thành viên</th><th>Nhiệm vụ phụ trách</th><th>Công cụ sử dụng</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Nguyễn Ngọc Thiên Thư</strong></td><td>Mở đầu &amp; Đặt vấn đề; <strong>Điều phối nhóm</strong>, rà soát nội dung cuối, chỉnh sửa báo cáo và tổng hợp minh chứng</td><td>Google Meet, Zalo, Word, Google Docs</td></tr>
+                <tr><td>2</td><td>Đinh Huyền Trang</td><td>Lên timeline cuộc họp; trình bày ứng dụng AI phần 1 (lên ý tưởng, nghiên cứu thị giác, xử lý ảnh)</td><td>Google Docs, Canva</td></tr>
+                <tr><td>3</td><td>Mai Huyền Trang</td><td>Chuẩn bị slide PPT; trình bày ứng dụng AI phần 2 &amp; hướng dẫn Prompt; viết báo cáo thuyết trình</td><td>Canva, Word, ChatGPT</td></tr>
+                <tr><td>4</td><td>Nguyễn Thị Minh Thu</td><td>Soạn nội dung cuộc họp; phân tích "Đối tác hay Đối thủ?" (lợi ích &amp; thách thức tại Việt Nam)</td><td>Google Docs, Word</td></tr>
+                <tr><td>5</td><td>Trần Đặng Minh Thư</td><td>Thư ký biên bản họp; Kết luận &amp; Định hướng; ghép chỉnh sửa video thành phẩm và gửi mail nộp bài</td><td>Google Meet, CapCut, Gmail</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="color: var(--navy); margin: 22px 0 10px;">Ảnh minh chứng thực tế quá trình làm việc nhóm (nhấn để phóng to)</h3>
+          <div class="evidence-grid">
+            <figure class="evidence-card" data-lightbox="assets/evidence/bai4/nhom9_image1.jpg" data-caption="Minh chứng họp trực tuyến 5/5 thành viên trên Google Meet">
+              <img src="assets/evidence/bai4/nhom9_image1.jpg" alt="Minh chứng họp Google Meet" loading="lazy" />
+              <figcaption>Họp trực tuyến 5/5 thành viên trên Google Meet</figcaption>
+            </figure>
+            <figure class="evidence-card" data-lightbox="assets/evidence/bai4/nhom10_image1.png" data-caption="Minh chứng trao đổi và phân công nhiệm vụ nhóm trực tuyến (1)">
+              <img src="assets/evidence/bai4/nhom10_image1.png" alt="Minh chứng làm việc nhóm 1" loading="lazy" />
+              <figcaption>Phân công nhiệm vụ &amp; trao đổi tiến độ (1)</figcaption>
+            </figure>
+            <figure class="evidence-card" data-lightbox="assets/evidence/bai4/nhom10_image2.png" data-caption="Minh chứng trao đổi và thống nhất nội dung nhóm (2)">
+              <img src="assets/evidence/bai4/nhom10_image2.png" alt="Minh chứng làm việc nhóm 2" loading="lazy" />
+              <figcaption>Thống nhất đề cương &amp; rà soát nội dung (2)</figcaption>
+            </figure>
+            <figure class="evidence-card" data-lightbox="assets/evidence/bai4/nhom10_image3.png" data-caption="Minh chứng phối hợp trực tuyến và chia sẻ tài liệu (3)">
+              <img src="assets/evidence/bai4/nhom10_image3.png" alt="Minh chứng làm việc nhóm 3" loading="lazy" />
+              <figcaption>Chia sẻ tài nguyên &amp; tổng hợp sản phẩm (3)</figcaption>
+            </figure>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+            <a href="assets/docs/bien-ban-hop-nhom.docx" download class="btn btn--primary">Tải Biên bản họp nhóm (.docx)</a>
+            <a href="assets/docs/bao-cao-nhom-bai-4-5.docx" download class="btn btn--ghost">Tải Báo cáo làm việc nhóm (.docx)</a>
+          </div>
+        </article>
+
+        <div class="pager-bar">
+          <a href="bai-3.html" class="btn btn--ghost">← Bài trước: Bài tập 3</a>
+          <a href="projects.html" class="btn btn--ghost">Danh mục Dự án</a>
+          <a href="bai-5.html" class="btn btn--primary">Bài kế tiếp: Bài tập 5 →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Tonni Terracotta + Yêu cầu bắt buộc Đề thi Mục IV.2) -->
+  <footer class="site-footer">
+    <img src="assets/img/svg/vector.svg" alt="" class="footer-art-left" aria-hidden="true" />
+    <img src="assets/img/svg/vector2.svg" alt="" class="footer-art-right" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-soft);">Portfolio Cá Nhân · NUAE</p>
+          <h2 class="footer-title">Kết nối Nghệ thuật Truyền thống &amp; Tư duy Công nghệ Số</h2>
+          <p style="font-size: 14px; max-width: 440px;">
+            Sản phẩm Bài tập lớn (Tiểu luận sản phẩm) thuộc học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> — Trường Đại học Sư phạm Nghệ thuật Trung ương.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang Giới thiệu (About Me)</a></li>
+            <li><a href="projects.html">Trang Dự án (Projects)</a></li>
+            <li><a href="conclusion.html">Trang Tổng kết (Conclusion)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>06 Bài tập thành phần</h4>
+          <ul class="footer-links">
+            <li><a href="bai-1.html">Bài 1: Tệp tin &amp; Thư mục</a></li>
+            <li><a href="bai-2.html">Bài 2: Thông tin học thuật</a></li>
+            <li><a href="bai-3.html">Bài 3: Viết Prompt hiệu quả</a></li>
+            <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html">Bài 5: AI tạo sinh nội dung</a></li>
+            <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-student-req">
+          Sinh viên: Nguyễn Ngọc Thiên Thư · MSSV: 36540301414 · Lớp: K18CTKDH · Học phần: Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)
+        </div>
+        <div>GVHD: Vũ Việt Hoàng · Trường ĐH Sư phạm Nghệ thuật Trung ương</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Video Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Xem tài nguyên phóng to">
+    <button class="modal__close" id="modalClose" aria-label="Đóng">×</button>
+    <div class="modal__content">
+      <div id="modalBody"></div>
+      <p class="modal__caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

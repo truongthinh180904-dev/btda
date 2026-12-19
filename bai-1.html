@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 1: Tệp tin & Thư mục — Nguyễn Ngọc Thiên Thư | Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Curtain page transition -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__brand">Thiên Thư · Portfolio</div>
+  </div>
+
+  <!-- Dual-ring custom cursor -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- Vertical scroll progress -->
+  <div class="progress-rail" id="progressRail">
+    <button class="progress-rail__btn" id="toTopBtn" aria-label="Lên đầu trang">TO TOP</button>
+    <div class="progress-rail__track"><div class="progress-rail__bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">T</span>
+        <span>Thiên Thư<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link ">Giới thiệu</a>
+        </div>
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link is-active">
+            Dự án <span class="nav-caret">▾</span>
+          </a>
+          <div class="dropdown" role="menu" aria-label="Danh mục 6 bài tập">
+            <a href="projects.html" class="">
+              <span class="dropdown__num">★</span>
+              <span class="dropdown__meta"><strong>Tổng quan 06 Dự án</strong><small>Danh mục tất cả bài tập INF2501</small></span>
+            </a>
+            <a href="bai-1.html" class="is-active">
+              <span class="dropdown__num">01</span>
+              <span class="dropdown__meta"><strong>Bài 1: Thao tác cơ bản với tệp tin và thư mục</strong><small>Chương 1</small></span>
+            </a>
+            <a href="bai-2.html" class="">
+              <span class="dropdown__num">02</span>
+              <span class="dropdown__meta"><strong>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</strong><small>Chương 2</small></span>
+            </a>
+            <a href="bai-3.html" class="">
+              <span class="dropdown__num">03</span>
+              <span class="dropdown__meta"><strong>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</strong><small>Chương 3</small></span>
+            </a>
+            <a href="bai-4.html" class="">
+              <span class="dropdown__num">04</span>
+              <span class="dropdown__meta"><strong>Bài 4: Công cụ hợp tác trực tuyến cho dự án nhóm</strong><small>Chương 4</small></span>
+            </a>
+            <a href="bai-5.html" class="">
+              <span class="dropdown__num">05</span>
+              <span class="dropdown__meta"><strong>Bài 5: AI tạo sinh hỗ trợ sáng tạo nội dung số</strong><small>Chương 5</small></span>
+            </a>
+            <a href="bai-6.html" class="">
+              <span class="dropdown__num">06</span>
+              <span class="dropdown__meta"><strong>Bài 6: Sử dụng AI có trách nhiệm trong học tập</strong><small>Chương 6</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="conclusion.html" class="nav-link ">Tổng kết</a>
+        </div>
+      </nav>
+
+      <div class="header-badge">INF2501 · <span>K18CTKDH</span></div>
+
+      <button class="burger" id="burger" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div class="mobile-drawer__list">
+      <a href="index.html" class="mobile-drawer__link ">Giới thiệu (About Me)</a>
+      <a href="projects.html" class="mobile-drawer__link is-active">Dự án (Projects)</a>
+      <div class="mobile-drawer__sub">
+          <a href="bai-1.html" class="is-active">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</a>
+          <a href="bai-2.html" class="">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</a>
+          <a href="bai-3.html" class="">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</a>
+          <a href="bai-4.html" class="">Bài 4 — Công cụ hợp tác trực tuyến cho dự án nhóm</a>
+          <a href="bai-5.html" class="">Bài 5 — AI tạo sinh hỗ trợ sáng tạo nội dung số</a>
+          <a href="bai-6.html" class="">Bài 6 — Sử dụng AI có trách nhiệm trong học tập</a>
+      </div>
+      <a href="conclusion.html" class="mobile-drawer__link ">Tổng kết (Conclusion)</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Giới thiệu</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <strong>Bài tập 1</strong></nav>
+        <p class="eyebrow">Chương 1: Máy tính và các thiết bị ngoại vi</p>
+        <h1 class="page-hero__title">Bài tập 1: Thao tác cơ bản với <em>tệp tin và thư mục</em></h1>
+        <p class="page-hero__lead">Chuẩn hóa thói quen tổ chức tài liệu số khoa học trên máy tính cá nhân — nền tảng thiết yếu cho sinh viên Thiết kế Đồ họa khi quản lý hàng trăm tệp thiết kế mỗi học kỳ.</p>
+        <div class="meta-chips">
+          <span class="meta-chip meta-chip--accent">Điểm tối đa: 0,5đ</span>
+          <span class="meta-chip">Công cụ: Windows File Explorer</span>
+          <span class="meta-chip">Đính kèm: bai-tap-1.pdf</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- a) Mục tiêu -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">a</span>
+            <h2>Mục tiêu bài tập</h2>
+          </div>
+          <p>Bài tập giúp sinh viên nắm vững và thực hành thành thạo các thao tác quản trị hệ thống tệp tin cơ bản trên hệ điều hành Windows, đồng thời hình thành tư duy sắp xếp dữ liệu khoa học:</p>
+          <ul class="styled-list">
+            <li>Thực hiện chính xác 12 thao tác cốt lõi: mở File Explorer (<code>Windows + E</code>), tạo thư mục, tạo tệp văn bản, đổi tên (Rename), sao chép (Copy &amp; Paste), di chuyển (Cut &amp; Paste), xóa tạm (Delete), xóa vĩnh viễn (<code>Shift + Delete</code>) và khôi phục từ Recycle Bin.</li>
+            <li>Thiết lập <strong>cấu trúc thư mục tối ưu</strong> và <strong>quy tắc đặt tên tệp nhất quán</strong> (không dấu, dùng dấu gạch dưới <code>_</code>, phân tách theo học phần/dự án) để tránh thất lạc tài liệu thiết kế.</li>
+          </ul>
+        </article>
+
+        <!-- b) Tóm tắt quá trình thực hiện -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">b</span>
+            <h2>Tóm tắt quá trình thực hiện</h2>
+          </div>
+          <p><strong>Các bước thực hiện:</strong></p>
+          <ul class="styled-list">
+            <li><strong>Bước 1–4:</strong> Mở File Explorer bằng tổ hợp phím <code>Windows + E</code>, chọn ổ đĩa dữ liệu (<code>E:\</code>) thay vì ổ hệ thống <code>C:\</code> để đảm bảo an toàn dữ liệu; tạo thư mục gốc <code>ThucHanh_NguyenNgocThienThu</code>.</li>
+            <li><strong>Bước 5–7:</strong> Tạo tệp văn bản <code>GhiChu.txt</code>, đổi tên thành <code>GhiChuQuanTrong.txt</code> và khởi tạo thư mục con <code>TaiLieu</code> bên trong.</li>
+            <li><strong>Bước 8–9:</strong> Thực hành sao chép (<code>Ctrl + C</code> / <code>Ctrl + V</code>) tệp <code>GhiChuQuanTrong.txt</code> vào <code>TaiLieu</code>; tạo <code>DiChuyen.txt</code> và di chuyển hẳn sang <code>TaiLieu</code> bằng <code>Ctrl + X</code> / <code>Ctrl + V</code>.</li>
+            <li><strong>Bước 10–12:</strong> Thử nghiệm xóa tạm vào Thùng rác (<code>Delete</code>), xóa vĩnh viễn (<code>Shift + Delete</code>) kèm hộp thoại xác nhận, và khôi phục (<code>Restore</code>) tệp từ Recycle Bin.</li>
+          </ul>
+          <p style="margin-top: 14px;"><strong>Công cụ đã sử dụng:</strong> Windows File Explorer, công cụ chụp ảnh màn hình Snipping Tool và Microsoft Word để biên tập hướng dẫn kèm minh họa trực quan.</p>
+          <p style="margin-top: 10px;"><strong>Khó khăn gặp phải &amp; Cách giải quyết:</strong> Khi thao tác nhanh dễ nhầm lẫn giữa tạo <em>Folder</em> mới với tạo <em>Text Document</em> (như bước tạo đối tượng <code>DiChuyen.txt</code>) và dễ bấm nhầm <code>Shift + Delete</code> gây mất dữ liệu không thể khôi phục. Cách giải quyết là bật chế độ hiển thị phần mở rộng tệp (<em>File name extensions</em>) trong File Explorer và kiểm tra kỹ loại tệp (<em>Type</em>) trước khi xác nhận xóa.</p>
+          <div class="ai-notice">
+            <strong>Minh bạch sử dụng AI:</strong> Bài tập thực hành này được sinh viên <strong>tự thao tác trực tiếp 100%</strong> trên máy tính cá nhân và chụp ảnh màn hình từng bước. Không sử dụng AI tạo sinh nội dung; chỉ dùng công cụ kiểm tra chính tả khi rà soát trình bày trên Portfolio.
+          </div>
+        </article>
+
+        <!-- c) Sản phẩm cuối cùng -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">c</span>
+            <h2>Sản phẩm cuối cùng</h2>
+          </div>
+
+          <h3 style="color: var(--navy); margin-bottom: 8px;">1. Cấu trúc thư mục tối ưu &amp; Quy tắc đặt tên tệp</h3>
+          <div class="code-tree"><span class="hl">E:\ThucHanh_NguyenNgocThienThu\</span>          <span class="cm"># Thư mục gốc cá nhân (không dấu, phân tách bằng _)</span>
+├── <span class="hl">TaiLieu\</span>                              <span class="cm"># Thư mục con lưu trữ tài liệu đã phân loại</span>
+│   ├── GhiChuQuanTrong.txt               <span class="cm"># Bản sao tệp văn bản (đã kiểm thử Delete &amp; Restore)</span>
+│   └── DiChuyen.txt                      <span class="cm"># Tệp di chuyển bằng Cut &amp; Paste (đã kiểm thử Shift+Delete)</span>
+├── <span class="hl">01_BaiTap_INF2501\</span>                    <span class="cm"># Mở rộng áp dụng thực tế cho học phần</span>
+│   ├── 20261009_BaiTap1_TepTinThuMuc.pdf
+│   ├── 20261010_BaiTap2_ThongTinHocThuat.pdf
+│   └── 20261015_BaiTap3_VietPrompt.pdf
+└── GhiChuQuanTrong.txt                   <span class="cm"># Tệp gốc đổi tên từ GhiChu.txt</span></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Quy tắc đặt tên tệp</th><th>Ví dụ chuẩn</th><th>Lợi ích thực tế</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tiếng Việt không dấu, không khoảng trắng</td><td><code>ThucHanh_NguyenNgocThienThu</code></td><td>Tránh lỗi đường dẫn khi nén file hoặc tải lên web/GitHub</td></tr>
+                <tr><td>Dùng CamelCase hoặc gạch dưới <code>_</code></td><td><code>GhiChuQuanTrong.txt</code></td><td>Dễ đọc nhanh, phân tách rõ các thành phần thông tin</td></tr>
+                <tr><td>Tiền tố số thứ tự / ngày tháng</td><td><code>36540301414_NguyenNgocThienThu_BaoCao.docx</code></td><td>Tự động sắp xếp theo trình tự thời gian, dễ tra cứu</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="color: var(--navy); margin: 24px 0 10px;">2. Tệp sản phẩm PDF hoàn chỉnh (kèm ảnh chụp màn hình 12 bước)</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <a href="assets/docs/bai-tap-1.pdf" target="_blank" class="btn btn--primary">Mở PDF toàn màn hình ↗</a>
+            <a href="assets/docs/bai-tap-1.pdf" download class="btn btn--ghost">Tải xuống Bài Tập 1.pdf</a>
+          </div>
+          <iframe src="assets/docs/bai-tap-1.pdf" class="doc-embed" title="Xem trước Bài tập 1 PDF"></iframe>
+        </article>
+
+        <div class="pager-bar">
+          <a href="projects.html" class="btn btn--ghost">← Quay lại trang Dự án</a>
+          <a href="bai-2.html" class="btn btn--primary">Bài kế tiếp: Bài tập 2 →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Tonni Terracotta + Yêu cầu bắt buộc Đề thi Mục IV.2) -->
+  <footer class="site-footer">
+    <img src="assets/img/svg/vector.svg" alt="" class="footer-art-left" aria-hidden="true" />
+    <img src="assets/img/svg/vector2.svg" alt="" class="footer-art-right" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-soft);">Portfolio Cá Nhân · NUAE</p>
+          <h2 class="footer-title">Kết nối Nghệ thuật Truyền thống &amp; Tư duy Công nghệ Số</h2>
+          <p style="font-size: 14px; max-width: 440px;">
+            Sản phẩm Bài tập lớn (Tiểu luận sản phẩm) thuộc học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> — Trường Đại học Sư phạm Nghệ thuật Trung ương.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang Giới thiệu (About Me)</a></li>
+            <li><a href="projects.html">Trang Dự án (Projects)</a></li>
+            <li><a href="conclusion.html">Trang Tổng kết (Conclusion)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>06 Bài tập thành phần</h4>
+          <ul class="footer-links">
+            <li><a href="bai-1.html">Bài 1: Tệp tin &amp; Thư mục</a></li>
+            <li><a href="bai-2.html">Bài 2: Thông tin học thuật</a></li>
+            <li><a href="bai-3.html">Bài 3: Viết Prompt hiệu quả</a></li>
+            <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html">Bài 5: AI tạo sinh nội dung</a></li>
+            <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-student-req">
+          Sinh viên: Nguyễn Ngọc Thiên Thư · MSSV: 36540301414 · Lớp: K18CTKDH · Học phần: Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)
+        </div>
+        <div>GVHD: Vũ Việt Hoàng · Trường ĐH Sư phạm Nghệ thuật Trung ương</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Video Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Xem tài nguyên phóng to">
+    <button class="modal__close" id="modalClose" aria-label="Đóng">×</button>
+    <div class="modal__content">
+      <div id="modalBody"></div>
+      <p class="modal__caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

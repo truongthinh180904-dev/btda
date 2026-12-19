@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 3: Viết Prompt hiệu quả — Nguyễn Ngọc Thiên Thư | Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Curtain page transition -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__brand">Thiên Thư · Portfolio</div>
+  </div>
+
+  <!-- Dual-ring custom cursor -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- Vertical scroll progress -->
+  <div class="progress-rail" id="progressRail">
+    <button class="progress-rail__btn" id="toTopBtn" aria-label="Lên đầu trang">TO TOP</button>
+    <div class="progress-rail__track"><div class="progress-rail__bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">T</span>
+        <span>Thiên Thư<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link ">Giới thiệu</a>
+        </div>
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link is-active">
+            Dự án <span class="nav-caret">▾</span>
+          </a>
+          <div class="dropdown" role="menu" aria-label="Danh mục 6 bài tập">
+            <a href="projects.html" class="">
+              <span class="dropdown__num">★</span>
+              <span class="dropdown__meta"><strong>Tổng quan 06 Dự án</strong><small>Danh mục tất cả bài tập INF2501</small></span>
+            </a>
+            <a href="bai-1.html" class="">
+              <span class="dropdown__num">01</span>
+              <span class="dropdown__meta"><strong>Bài 1: Thao tác cơ bản với tệp tin và thư mục</strong><small>Chương 1</small></span>
+            </a>
+            <a href="bai-2.html" class="">
+              <span class="dropdown__num">02</span>
+              <span class="dropdown__meta"><strong>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</strong><small>Chương 2</small></span>
+            </a>
+            <a href="bai-3.html" class="is-active">
+              <span class="dropdown__num">03</span>
+              <span class="dropdown__meta"><strong>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</strong><small>Chương 3</small></span>
+            </a>
+            <a href="bai-4.html" class="">
+              <span class="dropdown__num">04</span>
+              <span class="dropdown__meta"><strong>Bài 4: Công cụ hợp tác trực tuyến cho dự án nhóm</strong><small>Chương 4</small></span>
+            </a>
+            <a href="bai-5.html" class="">
+              <span class="dropdown__num">05</span>
+              <span class="dropdown__meta"><strong>Bài 5: AI tạo sinh hỗ trợ sáng tạo nội dung số</strong><small>Chương 5</small></span>
+            </a>
+            <a href="bai-6.html" class="">
+              <span class="dropdown__num">06</span>
+              <span class="dropdown__meta"><strong>Bài 6: Sử dụng AI có trách nhiệm trong học tập</strong><small>Chương 6</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="conclusion.html" class="nav-link ">Tổng kết</a>
+        </div>
+      </nav>
+
+      <div class="header-badge">INF2501 · <span>K18CTKDH</span></div>
+
+      <button class="burger" id="burger" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div class="mobile-drawer__list">
+      <a href="index.html" class="mobile-drawer__link ">Giới thiệu (About Me)</a>
+      <a href="projects.html" class="mobile-drawer__link is-active">Dự án (Projects)</a>
+      <div class="mobile-drawer__sub">
+          <a href="bai-1.html" class="">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</a>
+          <a href="bai-2.html" class="">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</a>
+          <a href="bai-3.html" class="is-active">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</a>
+          <a href="bai-4.html" class="">Bài 4 — Công cụ hợp tác trực tuyến cho dự án nhóm</a>
+          <a href="bai-5.html" class="">Bài 5 — AI tạo sinh hỗ trợ sáng tạo nội dung số</a>
+          <a href="bai-6.html" class="">Bài 6 — Sử dụng AI có trách nhiệm trong học tập</a>
+      </div>
+      <a href="conclusion.html" class="mobile-drawer__link ">Tổng kết (Conclusion)</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Giới thiệu</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <strong>Bài tập 3</strong></nav>
+        <p class="eyebrow">Chương 3: Tổng quan về trí tuệ nhân tạo</p>
+        <h1 class="page-hero__title">Bài tập 3: Viết <em>Prompt hiệu quả</em> cho các tác vụ học tập</h1>
+        <p class="page-hero__lead">Thử nghiệm thực chứng 09 câu lệnh Prompt chia theo 03 cấp độ (Cơ bản → Cải tiến → Nâng cao) cho 03 tác vụ học tập phổ biến trên ChatGPT và tổng hợp 08 nguyên tắc thiết kế Prompt tối ưu.</p>
+        <div class="meta-chips">
+          <span class="meta-chip meta-chip--accent">Điểm tối đa: 0,75đ</span>
+          <span class="meta-chip">03 Tác vụ × 03 Cấp độ = 09 Prompts</span>
+          <span class="meta-chip">Đính kèm: bai-tap-3.pdf</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">a</span>
+            <h2>Mục tiêu bài tập</h2>
+          </div>
+          <ul class="styled-list">
+            <li>Hiểu và vận dụng các kỹ thuật <strong>Prompt Engineering</strong> cốt lõi: <em>Role Prompting</em> (gán vai trò), <em>Few-shot Prompting</em> (đưa ví dụ mẫu), <em>Audience Specification</em> (xác định đối tượng), <em>Structured Output</em> (quy định cấu trúc đầu ra) và <em>Constraint Prompting</em> (đặt giới hạn chống bịa đặt thông tin).</li>
+            <li>So sánh trực tiếp chất lượng đầu ra giữa Prompt ban đầu (cơ bản) và Prompt cải tiến/nâng cao qua 03 tác vụ thực tế: (1) Tóm tắt tài liệu khoa học PDF, (2) Giải thích khái niệm LLM, (3) Tạo bộ câu hỏi ôn tập trắc nghiệm.</li>
+          </ul>
+        </article>
+
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">b</span>
+            <h2>Tóm tắt quá trình thực hiện</h2>
+          </div>
+          <ul class="styled-list">
+            <li><strong>Tác vụ 1 — Tóm tắt tài liệu PDF:</strong> Tải bài báo <em>"Mengenal Artificial Intelligence, Machine Learning, Neural Network, dan Deep Learning"</em> (Abu Ahmad, 2017) từ Google Scholar, tải lên ChatGPT và chạy lần lượt 3 cấp độ Prompt.</li>
+            <li><strong>Tác vụ 2 — Giải thích khái niệm phức tạp:</strong> Kiểm thử cách AI giải thích <em>Large Language Model (LLM)</em> từ câu hỏi ngắn 1 dòng đến bài giảng có ví dụ đời sống, sơ đồ quy trình và câu hỏi kiểm tra hiểu bài.</li>
+            <li><strong>Tác vụ 3 — Tạo bộ câu hỏi ôn tập:</strong> Nâng cấp từ 10 câu trắc nghiệm chung chung lên bộ đề 20 câu phân hóa 4 cấp độ nhận thức (Nhận biết, Thông hiểu, Vận dụng, Phân tích) kèm ví dụ mẫu và bảng đáp án.</li>
+          </ul>
+          <p style="margin-top: 12px;"><strong>Khó khăn &amp; Cách giải quyết:</strong> Ở Prompt cơ bản, ChatGPT thường trả lời dàn trải hoặc tự bổ sung kiến thức ngoài tài liệu PDF. Tôi khắc phục bằng cách thêm ràng buộc <em>"Chỉ sử dụng thông tin có căn cứ trong tài liệu, không suy diễn hoặc bịa đặt số liệu"</em> và quy định rõ khung đầu ra A–B–C–D.</p>
+          <div class="ai-notice">
+            <strong>Minh bạch sử dụng AI:</strong> Sử dụng <strong>ChatGPT</strong> làm đối tượng thực nghiệm để chạy 09 kịch bản Prompt và chụp ảnh màn hình minh chứng kết quả đầu ra. Toàn bộ quá trình thiết kế tiêu chí đánh giá, phân tích so sánh và rút ra 08 nguyên tắc do sinh viên tự tổng hợp.
+          </div>
+        </article>
+
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">c</span>
+            <h2>Sản phẩm cuối cùng — So sánh Prompt &amp; Kết quả đầu ra</h2>
+          </div>
+
+          <h3 style="color: var(--navy); margin-bottom: 10px;">1. Minh họa so sánh 3 cấp độ Prompt (Tác vụ 1: Tóm tắt tài liệu học thuật)</h3>
+          <div class="prompt-compare">
+            <div class="prompt-card">
+              <span class="prompt-card__tag">Cấp độ 1 · Cơ bản</span>
+              <blockquote>"Hãy đọc tài liệu tôi gửi và tóm tắt những nội dung chính của tài liệu."</blockquote>
+              <p style="font-size: 13.5px;"><strong>Kết quả:</strong> Ngắn gọn, khái quát được 4 khái niệm AI/ML/NN/DL nhưng thiếu cấu trúc học thuật, không giới hạn độ dài và dễ bỏ sót chi tiết.</p>
+            </div>
+            <div class="prompt-card">
+              <span class="prompt-card__tag">Cấp độ 2 · Cải tiến</span>
+              <blockquote>"Bạn hãy đóng vai trò là trợ lý nghiên cứu học thuật. Tóm tắt chủ đề chính trong 150–200 từ, nêu mục tiêu, 5 ý chính, kết luận và giải thích thuật ngữ. Không tự ý thêm thông tin ngoài tài liệu."</blockquote>
+              <p style="font-size: 13.5px;"><strong>Kết quả:</strong> Rõ ràng theo từng mục, bám sát PDF gốc, kiểm soát được độ dài và hạn chế ảo giác AI.</p>
+            </div>
+            <div class="prompt-card prompt-card--best">
+              <span class="prompt-card__tag">Cấp độ 3 · Nâng cao ★</span>
+              <blockquote>"Role: Chuyên gia nghiên cứu &amp; giảng viên đại học. Cấu trúc đầu ra A–B–C–D (200–250 từ, 5 luận điểm, kết luận, 3 kiến thức cần nhớ). Kèm ví dụ mẫu Few-shot và ràng buộc không suy diễn."</blockquote>
+              <p style="font-size: 13.5px;"><strong>Kết quả:</strong> Chuẩn xác, có hệ thống, trình bày khoa học, sẵn sàng dùng ngay cho học tập và ôn thi.</p>
+            </div>
+          </div>
+
+          <h3 style="color: var(--navy); margin: 22px 0 10px;">2. Bảng đánh giá so sánh &amp; 08 Nguyên tắc viết Prompt hiệu quả</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Tiêu chí đánh giá</th><th>Prompt Cơ bản</th><th>Prompt Cải tiến</th><th>Prompt Nâng cao</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Độ chi tiết</td><td>Thấp</td><td>Khá</td><td><strong>Cao</strong></td></tr>
+                <tr><td>Cấu trúc trình bày</td><td>Đơn giản</td><td>Rõ ràng</td><td><strong>Có hệ thống (A–B–C–D)</strong></td></tr>
+                <tr><td>Độ chính xác / Kiểm soát nguồn</td><td>Cần kiểm tra kỹ</td><td>Dễ kiểm soát hơn</td><td><strong>Có ràng buộc chống suy diễn</strong></td></tr>
+                <tr><td>Khả năng đáp ứng mục tiêu</td><td>Khái quát</td><td>Cụ thể</td><td><strong>Sát mục tiêu học tập</strong></td></tr>
+                <tr><td>Tính ứng dụng thực tế</td><td>Cơ bản</td><td>Tốt</td><td><strong>Cao</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="margin: 14px 0;"><strong>08 Nguyên tắc cốt lõi rút ra:</strong> (1) Xác định vai trò <em>Role</em> · (2) Nêu rõ nhiệm vụ <em>Task</em> · (3) Cung cấp ngữ cảnh <em>Context</em> · (4) Xác định đối tượng <em>Audience</em> · (5) Quy định định dạng <em>Output Format</em> · (6) Đưa ví dụ mẫu <em>Few-shot</em> · (7) Đặt giới hạn <em>Constraints</em> · (8) Luôn kiểm tra và tinh chỉnh kết quả.</p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px;">
+            <a href="assets/docs/bai-tap-3.pdf" target="_blank" class="btn btn--primary">Mở PDF Bài Tập 3 (21 trang ảnh chụp) ↗</a>
+            <a href="assets/docs/bai-tap-3.pdf" download class="btn btn--ghost">Tải xuống Bài tập 3.pdf</a>
+          </div>
+          <iframe src="assets/docs/bai-tap-3.pdf" class="doc-embed" title="Xem trước Bài tập 3 PDF"></iframe>
+        </article>
+
+        <div class="pager-bar">
+          <a href="bai-2.html" class="btn btn--ghost">← Bài trước: Bài tập 2</a>
+          <a href="projects.html" class="btn btn--ghost">Danh mục Dự án</a>
+          <a href="bai-4.html" class="btn btn--primary">Bài kế tiếp: Bài tập 4 →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Tonni Terracotta + Yêu cầu bắt buộc Đề thi Mục IV.2) -->
+  <footer class="site-footer">
+    <img src="assets/img/svg/vector.svg" alt="" class="footer-art-left" aria-hidden="true" />
+    <img src="assets/img/svg/vector2.svg" alt="" class="footer-art-right" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-soft);">Portfolio Cá Nhân · NUAE</p>
+          <h2 class="footer-title">Kết nối Nghệ thuật Truyền thống &amp; Tư duy Công nghệ Số</h2>
+          <p style="font-size: 14px; max-width: 440px;">
+            Sản phẩm Bài tập lớn (Tiểu luận sản phẩm) thuộc học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> — Trường Đại học Sư phạm Nghệ thuật Trung ương.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang Giới thiệu (About Me)</a></li>
+            <li><a href="projects.html">Trang Dự án (Projects)</a></li>
+            <li><a href="conclusion.html">Trang Tổng kết (Conclusion)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>06 Bài tập thành phần</h4>
+          <ul class="footer-links">
+            <li><a href="bai-1.html">Bài 1: Tệp tin &amp; Thư mục</a></li>
+            <li><a href="bai-2.html">Bài 2: Thông tin học thuật</a></li>
+            <li><a href="bai-3.html">Bài 3: Viết Prompt hiệu quả</a></li>
+            <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html">Bài 5: AI tạo sinh nội dung</a></li>
+            <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-student-req">
+          Sinh viên: Nguyễn Ngọc Thiên Thư · MSSV: 36540301414 · Lớp: K18CTKDH · Học phần: Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)
+        </div>
+        <div>GVHD: Vũ Việt Hoàng · Trường ĐH Sư phạm Nghệ thuật Trung ương</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Video Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Xem tài nguyên phóng to">
+    <button class="modal__close" id="modalClose" aria-label="Đóng">×</button>
+    <div class="modal__content">
+      <div id="modalBody"></div>
+      <p class="modal__caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

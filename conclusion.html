@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng kết (Conclusion) — Nguyễn Ngọc Thiên Thư | Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Film grain overlay -->
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Curtain page transition -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__brand">Thiên Thư · Portfolio</div>
+  </div>
+
+  <!-- Dual-ring custom cursor -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- Vertical scroll progress -->
+  <div class="progress-rail" id="progressRail">
+    <button class="progress-rail__btn" id="toTopBtn" aria-label="Lên đầu trang">TO TOP</button>
+    <div class="progress-rail__track"><div class="progress-rail__bar" id="progressBar"></div></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark">T</span>
+        <span>Thiên Thư<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link ">Giới thiệu</a>
+        </div>
+        <div class="nav-item">
+          <a href="projects.html" class="nav-link ">
+            Dự án <span class="nav-caret">▾</span>
+          </a>
+          <div class="dropdown" role="menu" aria-label="Danh mục 6 bài tập">
+            <a href="projects.html" class="">
+              <span class="dropdown__num">★</span>
+              <span class="dropdown__meta"><strong>Tổng quan 06 Dự án</strong><small>Danh mục tất cả bài tập INF2501</small></span>
+            </a>
+            <a href="bai-1.html" class="">
+              <span class="dropdown__num">01</span>
+              <span class="dropdown__meta"><strong>Bài 1: Thao tác cơ bản với tệp tin và thư mục</strong><small>Chương 1</small></span>
+            </a>
+            <a href="bai-2.html" class="">
+              <span class="dropdown__num">02</span>
+              <span class="dropdown__meta"><strong>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</strong><small>Chương 2</small></span>
+            </a>
+            <a href="bai-3.html" class="">
+              <span class="dropdown__num">03</span>
+              <span class="dropdown__meta"><strong>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</strong><small>Chương 3</small></span>
+            </a>
+            <a href="bai-4.html" class="">
+              <span class="dropdown__num">04</span>
+              <span class="dropdown__meta"><strong>Bài 4: Công cụ hợp tác trực tuyến cho dự án nhóm</strong><small>Chương 4</small></span>
+            </a>
+            <a href="bai-5.html" class="">
+              <span class="dropdown__num">05</span>
+              <span class="dropdown__meta"><strong>Bài 5: AI tạo sinh hỗ trợ sáng tạo nội dung số</strong><small>Chương 5</small></span>
+            </a>
+            <a href="bai-6.html" class="">
+              <span class="dropdown__num">06</span>
+              <span class="dropdown__meta"><strong>Bài 6: Sử dụng AI có trách nhiệm trong học tập</strong><small>Chương 6</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="conclusion.html" class="nav-link is-active">Tổng kết</a>
+        </div>
+      </nav>
+
+      <div class="header-badge">INF2501 · <span>K18CTKDH</span></div>
+
+      <button class="burger" id="burger" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động">
+    <div class="mobile-drawer__list">
+      <a href="index.html" class="mobile-drawer__link ">Giới thiệu (About Me)</a>
+      <a href="projects.html" class="mobile-drawer__link ">Dự án (Projects)</a>
+      <div class="mobile-drawer__sub">
+          <a href="bai-1.html" class="">Bài 1 — Thao tác cơ bản với tệp tin và thư mục</a>
+          <a href="bai-2.html" class="">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</a>
+          <a href="bai-3.html" class="">Bài 3 — Viết Prompt hiệu quả cho tác vụ học tập</a>
+          <a href="bai-4.html" class="">Bài 4 — Công cụ hợp tác trực tuyến cho dự án nhóm</a>
+          <a href="bai-5.html" class="">Bài 5 — AI tạo sinh hỗ trợ sáng tạo nội dung số</a>
+          <a href="bai-6.html" class="">Bài 6 — Sử dụng AI có trách nhiệm trong học tập</a>
+      </div>
+      <a href="conclusion.html" class="mobile-drawer__link is-active">Tổng kết (Conclusion)</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Giới thiệu</a> <span>/</span> <strong>Tổng kết (Conclusion)</strong></nav>
+        <p class="eyebrow">Nhìn lại hành trình · INF2501</p>
+        <h1 class="page-hero__title">Tổng kết &amp; <em>Tự đánh giá</em> Quá trình Thực hiện</h1>
+        <p class="page-hero__lead">Những trải nghiệm chân thực, kiến thức cốt lõi đúc kết qua 06 chương học phần và cam kết minh bạch trong việc ứng dụng công nghệ số vào tương lai nghề nghiệp.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- 1. Trải nghiệm & Cảm nhận -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">01</span>
+            <h2>Trải nghiệm và cảm nhận cá nhân</h2>
+          </div>
+          <p>
+            Quá trình xây dựng Website Portfolio cá nhân cho học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> là một trải nghiệm vô cùng ý nghĩa đối với tôi. Ban đầu, khi mới tiếp cận yêu cầu thiết kế một website hoàn chỉnh gồm tối thiểu 09 trang và hệ thống hóa toàn bộ bài tập của 06 chương, tôi có chút bỡ ngỡ vì xuất phát điểm của mình là sinh viên ngành Mỹ thuật – Thiết kế Đồ họa, quen cầm bút lông viết thư pháp và làm đồ thủ công hơn là làm việc với mã nguồn web.
+          </p>
+          <p style="margin-top: 12px;">
+            Tuy nhiên, khi từng bước xâu chuỗi lại hành trình từ những thao tác quản lý thư mục nhỏ nhất ở Chương 1 đến việc đánh giá 11 nguồn học thuật ở Chương 2, tối ưu 9 phiên bản Prompt ở Chương 3, phối hợp cùng đồng đội Nhóm 10 ở Chương 4–5 và đúc kết Bộ 7 Nguyên tắc đạo đức AI ở Chương 6, tôi nhận ra rằng <strong>công nghệ số không hề khô khan</strong>. Ngược lại, nó chính là "cánh tay nối dài" giúp người làm nghệ thuật kể câu chuyện của mình một cách chuyên nghiệp, thuyết phục và chạm tới nhiều người hơn.
+          </p>
+        </article>
+
+        <!-- 2. Kiến thức & Kỹ năng quan trọng nhất -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">02</span>
+            <h2>Những kiến thức và kỹ năng quan trọng nhất đã tiếp thu</h2>
+          </div>
+          <div class="cards-2" style="margin-top: 8px;">
+            <div class="service-card">
+              <p class="service-card__sub">Kỹ năng Nền tảng số</p>
+              <h3>Quản trị dữ liệu &amp; Thẩm định thông tin</h3>
+              <p>Hình thành thói quen tổ chức thư mục, đặt tên tệp khoa học và biết cách dùng toán tử nâng cao trên Google Scholar để phân biệt tài liệu học thuật đáng tin cậy với nguồn tin trôi nổi.</p>
+            </div>
+            <div class="service-card">
+              <p class="service-card__sub">Kỹ năng Trí tuệ Nhân tạo</p>
+              <h3>Làm chủ Prompt Engineering</h3>
+              <p>Hiểu rõ cách giao tiếp hiệu quả với AI thông qua vai trò, ngữ cảnh, ví dụ mẫu và ràng buộc đầu ra — biến AI từ công cụ hỏi đáp đơn giản thành trợ lý nghiên cứu và sáng tạo đắc lực.</p>
+            </div>
+            <div class="service-card">
+              <p class="service-card__sub">Kỹ năng Hợp tác &amp; Sáng tạo</p>
+              <h3>Làm việc nhóm số &amp; Đa phương tiện</h3>
+              <p>Thành thạo điều phối nhóm trực tuyến trên Google Meet, Google Docs, Canva, Zalo; biết kết hợp AI tạo sinh với hậu kỳ thủ công (Photoshop, CapCut) để tạo sản phẩm có chất lượng thẩm mỹ cao.</p>
+            </div>
+            <div class="service-card">
+              <p class="service-card__sub">Năng lực Tự chủ &amp; Đạo đức</p>
+              <h3>Liêm chính học thuật &amp; Bản quyền</h3>
+              <p>Nhận thức sâu sắc về quyền tác giả trong kỷ nguyên AI, biết cách trích dẫn minh bạch, bảo vệ dữ liệu cá nhân và luôn giữ con người ở vị trí trung tâm của mọi sáng tạo.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Điểm tâm đắc & Thách thức -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">03</span>
+            <h2>Điểm tâm đắc nhất và những thách thức đã vượt qua</h2>
+          </div>
+          <ul class="styled-list">
+            <li><strong>Điểm tâm đắc nhất:</strong> Tôi tự hào nhất khi xây dựng được một giao diện Portfolio mang đậm bản sắc cá nhân — kết hợp bảng màu kem ấm và cam đất gần gũi với giấy dó, thư pháp cùng các hiệu ứng chuyển động GSAP mượt mà, trưng bày trọn vẹn cả 06 bài tập học thuật lẫn các tác phẩm nghệ thuật thật do chính tay mình tạo nên.</li>
+            <li><strong>Thách thức 1 — Chuẩn hóa đồng bộ nhiều định dạng tài nguyên:</strong> Các bài tập trước đây nằm rải rác ở nhiều định dạng (PDF, DOCX, ảnh, video). Tôi đã hệ thống hóa lại toàn bộ vào thư mục <code>assets/</code> có quy tắc đặt tên rõ ràng, nhúng trực tiếp PDF và tối ưu hiển thị responsive trên cả máy tính lẫn điện thoại.</li>
+            <li><strong>Thách thức 2 — Cân bằng thẩm mỹ và tốc độ tải trang:</strong> Khi tích hợp nhiều ảnh chất lượng cao và hiệu ứng chuyển động, trang dễ bị nặng. Tôi khắc phục bằng kỹ thuật <code>loading="lazy"</code>, tối ưu animation chạy trên GPU (<code>transform</code>/<code>opacity</code>) và hỗ trợ chế độ giảm chuyển động <code>prefers-reduced-motion</code>.</li>
+          </ul>
+        </article>
+
+        <!-- 4. Bảng kê minh bạch công cụ AI -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">04</span>
+            <h2>Bảng kê minh bạch các công cụ AI đã sử dụng</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Công cụ AI</th><th>Phạm vi áp dụng</th><th>Mục đích sử dụng cụ thể</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>ChatGPT</strong></td><td>Bài 2, Bài 3, Bài 4, Bài 5</td><td>Dịch thuật ngữ học thuật tiếng Anh; đối tượng thực nghiệm 09 kịch bản Prompt; gợi ý cấu trúc kịch bản thuyết trình nhóm.</td></tr>
+                <tr><td><strong>Google Gemini</strong></td><td>Bài 4, Bài 5</td><td>Gợi ý dàn ý mở rộng góc nhìn phân tích lợi ích – thách thức của AI trong ngành Thiết kế Đồ họa.</td></tr>
+                <tr><td><strong>Midjourney / Dola AI / Google Flow</strong></td><td>Bài 5</td><td>Tạo hình ảnh và tư liệu minh họa trực quan phục vụ dựng video thuyết trình nhóm.</td></tr>
+                <tr><td><strong>Canva Magic Studio</strong></td><td>Bài 4, Bài 5</td><td>Hỗ trợ xử lý bố cục slide, tách nền và tinh chỉnh đồ họa trình chiếu.</td></tr>
+                <tr><td><strong>Claude (Anthropic)</strong></td><td>Bài 6</td><td>Hỗ trợ tra cứu văn bản chính sách AI đại học, soạn khung nháp báo cáo và bố cục infographic (được kiểm chứng lại nguồn gốc và khai báo theo chuẩn Harvard).</td></tr>
+                <tr><td><strong>Trợ lý lập trình AI</strong></td><td>Xây dựng Portfolio</td><td>Hỗ trợ gợi ý cấu trúc mã HTML/CSS/JS, hiệu ứng GSAP và kiểm tra lỗi responsive; sinh viên trực tiếp biên tập nội dung, ảnh cá nhân và kiểm duyệt toàn bộ sản phẩm.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Bonus Widget (+0.5 điểm sáng tạo) -->
+          <div class="interactive-box" id="aiChecklist">
+            <p class="eyebrow" style="margin-bottom: 8px;">Tính năng tương tác · Điểm cộng sáng tạo</p>
+            <h3 style="color: var(--navy); font-size: 20px;">Checklist Tự kiểm tra Liêm chính AI trước khi nộp bài</h3>
+            <p style="font-size: 14px; margin-top: 4px;">Đánh dấu các tiêu chí dưới đây để kiểm tra mức độ tuân thủ nguyên tắc sử dụng AI có trách nhiệm:</p>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" checked /><span>Đã ghi rõ tên công cụ AI và mục đích sử dụng trong từng bài tập / trang Tổng kết.</span></label>
+              <label class="check-item"><input type="checkbox" checked /><span>Đã tự kiểm chứng lại toàn bộ số liệu, tác giả, DOI và trích dẫn học thuật từ nguồn gốc.</span></label>
+              <label class="check-item"><input type="checkbox" checked /><span>Phần cảm nhận cá nhân và tự đánh giá được viết hoàn toàn bằng suy nghĩ, giọng văn của bản thân.</span></label>
+              <label class="check-item"><input type="checkbox" checked /><span>Không đăng tải thông tin cá nhân nhạy cảm (CCCD, địa chỉ nhà riêng, số tài khoản ngân hàng).</span></label>
+              <label class="check-item"><input type="checkbox" checked /><span>Mọi hình ảnh, tài liệu tham khảo của người khác đều được ghi rõ nguồn và tôn trọng bản quyền.</span></label>
+            </div>
+            <div class="score-meter" id="aiScoreOut"></div>
+          </div>
+        </article>
+
+        <!-- 5. Liên kết nhanh 06 bài tập -->
+        <article class="assignment-block" data-reveal>
+          <div class="block-head">
+            <span class="block-head__badge">05</span>
+            <h2>Đường liên kết nhanh tới 06 trang bài tập đã hoàn thành</h2>
+          </div>
+          <div class="cards-3">
+            <a href="bai-1.html" class="service-card"><p class="service-card__sub">Chương 1 · 0,5đ</p><h3>Bài 1: Tệp tin &amp; Thư mục →</h3></a>
+            <a href="bai-2.html" class="service-card"><p class="service-card__sub">Chương 2 · 0,75đ</p><h3>Bài 2: Thông tin học thuật →</h3></a>
+            <a href="bai-3.html" class="service-card"><p class="service-card__sub">Chương 3 · 0,75đ</p><h3>Bài 3: Viết Prompt hiệu quả →</h3></a>
+            <a href="bai-4.html" class="service-card"><p class="service-card__sub">Chương 4 · 0,5đ</p><h3>Bài 4: Hợp tác trực tuyến →</h3></a>
+            <a href="bai-5.html" class="service-card"><p class="service-card__sub">Chương 5 · 1,0đ</p><h3>Bài 5: AI tạo sinh nội dung →</h3></a>
+            <a href="bai-6.html" class="service-card"><p class="service-card__sub">Chương 6 · 0,5đ</p><h3>Bài 6: AI có trách nhiệm →</h3></a>
+          </div>
+        </article>
+
+        <div class="pager-bar">
+          <a href="bai-6.html" class="btn btn--ghost">← Bài trước: Bài tập 6</a>
+          <a href="index.html" class="btn btn--primary">Quay về Trang chủ (Giới thiệu) ↑</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Tonni Terracotta + Yêu cầu bắt buộc Đề thi Mục IV.2) -->
+  <footer class="site-footer">
+    <img src="assets/img/svg/vector.svg" alt="" class="footer-art-left" aria-hidden="true" />
+    <img src="assets/img/svg/vector2.svg" alt="" class="footer-art-right" aria-hidden="true" />
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-soft);">Portfolio Cá Nhân · NUAE</p>
+          <h2 class="footer-title">Kết nối Nghệ thuật Truyền thống &amp; Tư duy Công nghệ Số</h2>
+          <p style="font-size: 14px; max-width: 440px;">
+            Sản phẩm Bài tập lớn (Tiểu luận sản phẩm) thuộc học phần <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</strong> — Trường Đại học Sư phạm Nghệ thuật Trung ương.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Điều hướng nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Trang Giới thiệu (About Me)</a></li>
+            <li><a href="projects.html">Trang Dự án (Projects)</a></li>
+            <li><a href="conclusion.html">Trang Tổng kết (Conclusion)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>06 Bài tập thành phần</h4>
+          <ul class="footer-links">
+            <li><a href="bai-1.html">Bài 1: Tệp tin &amp; Thư mục</a></li>
+            <li><a href="bai-2.html">Bài 2: Thông tin học thuật</a></li>
+            <li><a href="bai-3.html">Bài 3: Viết Prompt hiệu quả</a></li>
+            <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html">Bài 5: AI tạo sinh nội dung</a></li>
+            <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-student-req">
+          Sinh viên: Nguyễn Ngọc Thiên Thư · MSSV: 36540301414 · Lớp: K18CTKDH · Học phần: Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)
+        </div>
+        <div>GVHD: Vũ Việt Hoàng · Trường ĐH Sư phạm Nghệ thuật Trung ương</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Video Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Xem tài nguyên phóng to">
+    <button class="modal__close" id="modalClose" aria-label="Đóng">×</button>
+    <div class="modal__content">
+      <div id="modalBody"></div>
+      <p class="modal__caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
