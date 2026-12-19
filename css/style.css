@@ -363,7 +363,7 @@ body.cursor-hover .cursor-inner { width: 4px; height: 4px; }
 .hero-marquee__item {
   font-family: var(--serif); font-style: italic;
   font-size: clamp(96px, 16vw, 230px);
-  line-height: 1; padding-right: 0.35em;
+  line-height: 1.25; padding-right: 0.35em;
   color: rgba(171, 84, 41, 0.055);
 }
 
@@ -406,12 +406,18 @@ body.cursor-hover .cursor-inner { width: 4px; height: 4px; }
 
 .hero-title {
   font-family: var(--display); font-weight: 900;
-  font-size: clamp(46px, 6.2vw, 88px);
-  line-height: 1.02; letter-spacing: -0.04em;
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1.12; letter-spacing: -0.03em;
   color: var(--ink);
   margin-bottom: 22px;
 }
-.hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.24em;
+  margin-top: -0.22em;
+  padding-bottom: 0.1em;
+}
 .hero-title .line > span { display: inline-block; white-space: nowrap; }
 .hero-title .accent { color: var(--accent); }
 .hero-greeting {
